@@ -31,3 +31,4 @@ SEGMENTS = [
  ("c3", "minhanh", "Thiên Thuba có còn câu trả lời nào rõ hơn không?", "c3"),
  ("n4", "narrator", "Và Thiên Thuba đã có một bài giải thích chi tiết như sau.", "e0"),
 ] + [(f"e{i}", "thuba", t, f"e{i}") for i, t in enumerate(EXPLAIN)]
+SEGMENTS.append(("outro", "narrator", "Họ Thiên là lời nhắc nhớ về nguồn cội. Dấu Thiên Tâm là dấu hiệu của Thượng Đế, cứu chúng sanh thời mạt pháp. Sự tu tập và lòng từ bi mới là hành trang trên con đường trở về.", "outro"))

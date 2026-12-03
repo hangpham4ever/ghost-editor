@@ -63,53 +63,64 @@ def shadow(canvas, box, off=12):
 # ---------- timeline ----------
 TITLE_LINES = [("VÌ SAO SƯ PHỤ", 0), ("MANG HỌ THIÊN?", 1)]
 SUBTITLE = "Ngô Tuấn Kiệt  »  Thiên Tuấn Kiệt"
-CH_DT = 0.075
-T_TITLE0 = 0.7
-def build_keys():
-    keys, t = [], T_TITLE0
-    for line, _ in TITLE_LINES:
-        for ch in line: keys.append((t, ch)); t += CH_DT * (1.6 if ch == " " else 1)
-        t += 0.25
-    return keys, t
-TITLE_KEYS, T_TITLE_DONE = build_keys()
+SUB_DT = 0.04
 
 SEGS = []
-t = T_TITLE_DONE + 0.3; prev = None
+t = 0.8; prev = None
 for sid, spk, text, card in SEGMENTS:
     words = json.load(open(f"{D}/audio/{sid}.json"))
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{D}/audio/{sid}.mp3"]))
     if prev is not None:
-        if prev["id"] == "title": t += len(SUBTITLE) * 0.05 + 0.6   # gõ phụ đề tựa
+        if prev["id"] == "title": t += 0.15 + len(SUBTITLE) * SUB_DT + 0.4   # gõ dòng phụ của tựa
+        elif card == "outro": t += 1.7
         elif card != prev["card"] and not (card[0] == "e" and prev["card"][0] == "e"): t += 1.1
         else: t += 0.55
     s = dict(id=sid, spk=spk, text=text, card=card, start=t, dur=dur, words=words)
     SEGS.append(s); t += dur; prev = s
 SEG = {s["id"]: s for s in SEGS}
-T_SUB0 = SEG["title"]["start"] + SEG["title"]["dur"] + 0.2
-SUB_KEYS = [(T_SUB0 + i * 0.05, c) for i, c in enumerate(SUBTITLE)]
-OUTRO = t + 0.8
+
+def sync_chars(lines, seg):
+    """Mỗi ký tự hiện ra đúng lúc từ của nó được đọc."""
+    words = seg["words"]; st = seg["start"]; k = 0; out = []; last = st
+    for line in lines:
+        times = []; toks = line.split(" ")
+        for ti, tok in enumerate(toks):
+            if k < len(words): w0, w1 = st + words[k][0], st + words[k][1]
+            else: w0, w1 = last + 0.05, last + 0.3
+            n = max(1, len(tok))
+            for j in range(len(tok)): times.append(w0 + (w1 - w0) * 0.85 * j / n)
+            last = w1; k += 1
+            if ti < len(toks) - 1: times.append(w1)
+        out.append(times)
+    return out
+
+TITLE_CHAR_T = sync_chars([l for l, _ in TITLE_LINES], SEG["title"])
+T_TITLE_DONE = TITLE_CHAR_T[-1][-1]
+T_SUB0 = SEG["title"]["start"] + SEG["title"]["dur"] + 0.15
+SUB_T = [T_SUB0 + i * SUB_DT for i in range(len(SUBTITLE))]
+OUTRO = SEG["outro"]["start"] - 0.9
 INTRO_END = SEG["n1"]["start"] - 1.1
 
 OUTRO_LINES = [  # (text, font, color, y)
-    ("Họ Thiên", ("serif", 74, 700), GOLD, 760),
-    ("là lời nhắc nhớ về nguồn cội.", ("serif", 46, 500), CREAM, 850),
-    ("Dấu Thiên Tâm", ("serif", 74, 700), GOLD, 940),
-    ("là lời nhắc nhở về hạnh nguyện.", ("serif", 46, 500), CREAM, 1030),
-    ("Sự tu tập và lòng từ bi mới là", ("serif", 40, 600), CREAM, 1140),
-    ("hành trang trên con đường trở về.", ("serif", 40, 600), CREAM, 1194),
-    ("— Thiên Thuba · Houston, 3-12-2026", ("rg", 28, 0), (215, 205, 185), 1290),
+    ("Họ Thiên", ("serif", 74, 700), GOLD, 700),
+    ("là lời nhắc nhớ về nguồn cội.", ("serif", 46, 500), CREAM, 790),
+    ("Dấu Thiên Tâm", ("serif", 74, 700), GOLD, 880),
+    ("là dấu hiệu của Thượng Đế,", ("serif", 46, 500), CREAM, 970),
+    ("cứu chúng sanh thời mạt pháp.", ("serif", 46, 500), CREAM, 1028),
+    ("Sự tu tập và lòng từ bi mới là", ("serif", 40, 600), CREAM, 1130),
+    ("hành trang trên con đường trở về.", ("serif", 40, 600), CREAM, 1184),
 ]
-def build_outro_keys():
-    keys, t = [], OUTRO + 0.9; per_line = []
-    for text, *_ in OUTRO_LINES:
-        line = []
-        for ch in text: line.append(t); keys.append((t, ch)); t += 0.045
-        per_line.append(line); t += 0.35
-    return keys, per_line, t
-OUTRO_KEYS, OUTRO_CHAR_T, T_OUTRO_TYPED = build_outro_keys()
-TOTAL = T_OUTRO_TYPED + 4.5
-ALL_KEYS = [k for k, c in TITLE_KEYS + SUB_KEYS + OUTRO_KEYS if c != " "]
-SPACE_KEYS = [k for k, c in TITLE_KEYS + SUB_KEYS + OUTRO_KEYS if c == " "]
+SIGN = ("— Thiên Thuba · Houston, 3-12-2026", ("rg", 28, 0), (215, 205, 185), 1280)
+OUTRO_CHAR_T = sync_chars([l[0] for l in OUTRO_LINES], SEG["outro"])
+T_SIGN0 = SEG["outro"]["start"] + SEG["outro"]["dur"] + 0.3
+OUTRO_LINES.append(SIGN); OUTRO_CHAR_T.append([T_SIGN0 + i * SUB_DT for i in range(len(SIGN[0]))])
+TOTAL = OUTRO_CHAR_T[-1][-1] + 4.5
+_pairs = []
+for (line, _), ts in zip(TITLE_LINES, TITLE_CHAR_T): _pairs += list(zip(ts, line))
+_pairs += list(zip(SUB_T, SUBTITLE))
+for (line, *_), ts in zip(OUTRO_LINES, OUTRO_CHAR_T): _pairs += list(zip(ts, line))
+ALL_KEYS = [k for k, c in _pairs if c != " "]
+SPACE_KEYS = [k for k, c in _pairs if c == " "]
 
 def seg_at(t):
     cur = None
@@ -153,7 +164,7 @@ for i in range(CAP_H): _bd.line((0, i, W, i), fill=(8, 8, 12, int(225 * min(1, i
 def draw_caption(img, t):
     s = None
     for x in SEGS:
-        if x["id"] != "title" and x["start"] - 0.05 <= t <= x["start"] + x["dur"] + 0.35: s = x
+        if x["id"] not in ("title", "outro") and x["start"] - 0.05 <= t <= x["start"] + x["dur"] + 0.35: s = x
     if not s: return
     lt = t - s["start"]; ch = s["chunks"][0]
     for c in s["chunks"]:
@@ -282,13 +293,11 @@ def intro_frame(t):
     img = photo_frame(1.0 + 0.08 * ease(t / (INTRO_END + 1)))
     img.paste((10, 9, 14), (0, 0), GRAD_BOTTOM)
     d = ImageDraw.Draw(img)
-    i = 0
-    for (line, k), y, f, col in zip(TITLE_LINES, (720, 815), TL_FONTS, (CREAM, GOLD)):
-        ks = [kt for kt, _ in TITLE_KEYS[i:i + len(line)]]; i += len(line)
+    for (line, k), ks, y, f, col in zip(TITLE_LINES, TITLE_CHAR_T, (720, 815), TL_FONTS, (CREAM, GOLD)):
         typed(d, 70, y, line, f, col, ks, t, cursor=(k == 1 and t < T_SUB0) or (k == 0 and t < ks[-1] + 0.1))
     if t > T_TITLE_DONE:
         a = ease((t - T_TITLE_DONE) / 0.5); d.line((72, 958, 72 + int(170 * a), 958), fill=GOLD, width=5)
-    typed(d, 72, 978, SUBTITLE, RG(36), (230, 220, 200), [k for k, _ in SUB_KEYS], t)
+    typed(d, 72, 978, SUBTITLE, RG(36), (230, 220, 200), SUB_T, t)
     ts = SEG["intro"]["start"] - 0.2
     if t > ts:
         a = ease((t - ts) / 0.5)
