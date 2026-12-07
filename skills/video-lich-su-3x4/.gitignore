@@ -1,0 +1,6 @@
+examples/*/img/
+examples/*/build/
+examples/*/preview/
+examples/*/voice/
+examples/*/*.mp4
+examples/*/cover.jpg
