@@ -259,19 +259,7 @@ class V:
     # ---------- intro ----------
     def intro(self, t):
         st0 = 0.0
-        # background slideshow of prophets
-        dur = 2.4; idx = int(t // dur); lt = t - idx*dur
-        k1 = PROPHETS[idx % len(PROPHETS)]; k0 = PROPHETS[(idx-1) % len(PROPHETS)]
-        z = 1.08 + 0.1*(lt/dur)
-        fx = (0.5, 0.15)
-        b1 = R1.cover(self.P[k1], W, H, z, fx)
-        if lt < 0.6 and idx > 0:
-            b0 = R1.cover(self.P[k0], W, H, 1.18, fx)
-            b1 = Image.blend(b0, b1, ease(lt/0.6))
-        b = ImageEnhance.Brightness(b1).enhance(0.78)
-        out = b.convert('RGBA')
-        tint = Image.new('RGBA', (W, H), (90, 25, 5, 60)); out.alpha_composite(tint)
-        out.alpha_composite(self.map_gold, (180, 140))
+        out = self.intro_bg(t)
         # vignette
         rays = self.rays.rotate(t*8, resample=Image.BILINEAR)
         out.alpha_composite(rays, (int(W/2-750), int(640-750)))
@@ -280,6 +268,7 @@ class V:
         if pd > 0:
             dg2 = dg.copy(); dg2.putalpha(dg.split()[3].point(lambda v: int(v*pd)))
             out.alpha_composite(dg2, (int(W/2-450), int(640-450)))
+        self.cameos(out, t)
         self.particles(out, t, (255, 214, 130))
         # Kiet circle pop
         p = (t - 0.3)/0.9
@@ -314,6 +303,51 @@ class V:
             self.draw_verse_dark(out, t, i)
         # flash out to parchment
         return out
+
+    def cameo(self, key, w, h):
+        ck = ('cam', key, w, h)
+        if ck in self.cache: return self.cache[ck]
+        im = R1.cover(self.P[key], w, h, 1.0, FOCUS[key] if key in FOCUS else (0.5, 0.15))
+        im = ImageEnhance.Brightness(im).enhance(0.95)
+        m = Image.new('L', (w, h)); ImageDraw.Draw(m).ellipse([w*0.08, h*0.05, w*0.92, h*0.95], fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(w*0.07))
+        o = im.convert('RGBA'); o.putalpha(m)
+        self.cache[ck] = o; return o
+
+    def intro_bg(self, t):
+        if 'ibg' not in self.cache:
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            r = np.sqrt(((xx-W/2)/W)**2 + ((yy-640)/H)**2)
+            c0 = np.array([120, 62, 24], np.float32); c1 = np.array([28, 10, 4], np.float32)
+            tt = np.clip(r/0.75, 0, 1)[..., None]
+            self.cache['ibg'] = Image.fromarray((c0*(1-tt) + c1*tt).astype(np.uint8)).convert('RGBA')
+        out = self.cache['ibg'].copy()
+        # Ngoc Hoang large and faint behind everything
+        nh = self.cameo('ngochoang', 900, 1100)
+        a = 0.38*ease(t/1.5)
+        z = nh.copy(); z.putalpha(nh.split()[3].point(lambda v: int(v*a)))
+        out.alpha_composite(z, (90, int(60 - t*2)))
+        out.alpha_composite(self.map_gold, (180, 140))
+        return out
+
+    def cameos(self, out, t):
+        # four prophets around, appearing one by one, floating
+        spots = [('hps', -20, 250, 0.3, 'Đức Huỳnh Phú Sổ'), ('trangtrinh', 800, 250, 0.6, 'Trạng Trình'), ('phatthay', -20, 600, 0.9, 'Phật Thầy Tây An'), ('suvai', 800, 600, 1.2, 'Sư Vãi Bán Khoai')]
+        for q, (key, x, y, d0, nm) in enumerate(spots):
+            p = ease((t - d0)/0.9)
+            if p <= 0: continue
+            cm = self.cameo(key, 300, 380)
+            cm2 = cm.copy(); cm2.putalpha(cm.split()[3].point(lambda v, p=p: int(v*0.85*p)))
+            fy = math.sin(t*0.9 + q*1.7)*10
+            xx = int(x + (1-p)*(-60 if x < 500 else 60))
+            out.alpha_composite(cm2, (xx, int(y + fy)))
+            nl = self.cache.get(('cn', nm))
+            if nl is None:
+                nl = text_layer(nm, font('NotoSerif.ttf', 24, 'Bold'), color=(255, 214, 120)); self.cache[('cn', nm)] = nl
+                sh = Image.new('RGBA', nl.size, (0, 0, 0, 0)); sh.putalpha(nl.split()[3].filter(ImageFilter.GaussianBlur(4)))
+                base = Image.new('RGBA', nl.size); base.alpha_composite(sh, (2, 3)); base.alpha_composite(nl); nl = base; self.cache[('cn', nm)] = nl
+            n2 = nl.copy(); n2.putalpha(nl.split()[3].point(lambda v, p=p: int(v*p)))
+            out.alpha_composite(n2, (int(xx + 150 - nl.width/2), int(y + 335 + fy)))
 
     def ribbon(self, text, w):
         key = ('rib', text, w)
@@ -402,7 +436,7 @@ class V:
         lt = t - st
         if kind == 't':
             show = ['Tổng hợp những đoạn Sấm Cơ', 'nói về MINH VƯƠNG']
-            names = ['Trạng Trình', 'Phật Thầy Tây An', 'Sư Vãi Bán Khoai', 'Đức Huỳnh Phú Sổ']
+            names = []
         else:
             show = lines; names = []
         key = ('dk', i)
@@ -484,25 +518,22 @@ class V:
             pl = text_layer(S[sec][0] if S[sec][2] != 'kiet' else 'Ngọc Hoàng Thượng Đế', pf, color=BRN); self.cache[('pl', pkey, int(lerp(46, 34, f)))] = pl
         out.alpha_composite(pl, (int(ax + aw/2 - pl.width/2), int(ay + ah - 20)))
         # kiet circle: N small, K big
-        cx = lerp(830, 650, f); cy = lerp(840, 640, f); dd = int(lerp(300, 560, f))
+        cx = lerp(830, 650, f); cy = lerp(790, 630, f); dd = int(lerp(300, 560, f))
         kk = KIETS[self.kcount[i]]
         pk = KIETS[self.kcount[i-1]] if i > 0 else kk
         pp = ease((t-st)/0.6) if pk != kk else 1.0
         glow = f*(0.6 + 0.4*math.sin(t*3))
         cp = self.circle_portrait(kk, dd, 1.04 + 0.03*math.sin(t*0.6), t, glow, pk if pp < 1 else None, pp)
         out.alpha_composite(cp, (int(cx - cp.width/2), int(cy - cp.height/2)))
-        # kiet label
+        # kiet label: one ribbon style, scaled with circle
+        rib = self.ribbon('Ngài Ngô Tuấn Kiệt', 520)
+        rs = lerp(0.62, 1.0, f)
+        rb = rib.resize((int(rib.width*rs), int(rib.height*rs)), Image.LANCZOS) if rs < 0.999 else rib
+        out.alpha_composite(rb, (int(cx - rb.width/2), int(cy + dd/2 + lerp(8, 14, f))))
         if f > 0.5:
-            rib = self.ribbon('Ngài Ngô Tuấn Kiệt', 520)
-            rp = ease((t - st - 0.4)/0.6) if prv < 0.5 else 1.0
-            out.alpha_composite(rib, (int(cx - rib.width/2 + (1-rp)*700), int(cy + dd/2 + 14)))
             kb = i
             while kb > 0 and kstate(kb-1) > 0: kb -= 1
             self.draw_stamp(out, t - T[kb][0] - 0.9, cx + dd*0.36, cy + dd*0.30)
-        else:
-            sf = font('NotoSerif.ttf', 24, 'Bold'); lab = 'NGÀI NGÔ TUẤN KIỆT'
-            lw = d.textlength(lab, font=sf)
-            ImageDraw.Draw(out).text((cx - lw/2, cy + dd/2 + 28), lab, font=sf, fill=RED)
         self.particles(out, t, (150, 100, 40))
         # verse
         self.draw_verse(out, t, i)
