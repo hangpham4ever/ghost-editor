@@ -531,6 +531,16 @@ class V:
         out.alpha_composite(lay, (int((W-lay.width)/2 + (1-hp)*-500), 124))
         d = ImageDraw.Draw(out); fs = font('NotoSerif.ttf', 22, 'SemiBold'); sw = d.textlength(sb, font=fs)
         d.text(((W-sw)/2, 226), sb, font=fs, fill=INK + (int(255*hp),))
+        if sec == 'pt':
+            self.grid_scene(out, t, i, ss)
+            self.particles(out, t, (150, 100, 40))
+            self.scroll(out, t, [j for j in (i-1, i, i+1) if j >= 2], self.text_lines, 1030, 1392)
+            if t - ss < 0.35:
+                out.alpha_composite(Image.new('RGBA', (W, H), (255, 236, 190, int(200*(1 - (t-ss)/0.35)))))
+            d = ImageDraw.Draw(out); px = int(80 + (W-160)*t/684)
+            d.line([(80, H-64), (W-80, H-64)], fill=(150, 116, 64), width=2); d.line([(80, H-64), (px, H-64)], fill=RED, width=4)
+            d.regular_polygon((px, H-64, 7), 4, rotation=45, fill=RED)
+            return out
         # layout interpolation N <-> K
         def kstate(j): return 1.0 if (T[j][5] or T[j][2] == 'o') else 0.0
         cur = kstate(i); prv = kstate(i-1) if i > 0 else cur
@@ -587,6 +597,40 @@ class V:
         d.line([(80, H-64), (W-80, H-64)], fill=(150, 116, 64), width=2); d.line([(80, H-64), (px, H-64)], fill=RED, width=4)
         d.regular_polygon((px, H-64, 7), 4, rotation=45, fill=RED)
         return out
+
+    def grid_scene(self, out, t, i, ss):
+        if 'grid' not in self.cache:
+            g = Image.open(A + '/hanviet.jpg').convert('RGB')
+            gw = 650; gh = int(g.height*gw/g.width)
+            g = g.resize((gw, gh), Image.LANCZOS)
+            fr = Image.new('RGBA', (gw+24, gh+24), BRN+(255,))
+            ImageDraw.Draw(fr).rectangle([5, 5, gw+18, gh+18], outline=GOLD, width=3)
+            fr.paste(g, (12, 12))
+            self.cache['grid'] = fr
+        fr = self.cache['grid']
+        p = ease((t - ss)/0.8)
+        sc = 0.85 + 0.15*p
+        im = fr if p >= 1 else fr.resize((int(fr.width*sc), int(fr.height*sc)), Image.BILINEAR)
+        if p < 1: im.putalpha(im.split()[3].point(lambda v: int(v*p)))
+        x = int(W/2 - im.width/2); y = int(300 + (fr.height - im.height)/2)
+        out.alpha_composite(im, (x, y))
+        # Phat Thay small circle top-left, Ngai small circle bottom-right
+        pc = self.circle_portrait('phatthay', 170, 1.05, t, 0.0)
+        out.alpha_composite(pc, (int(115 - pc.width/2), int(380 - pc.height/2)))
+        kk = T[i][5]
+        glow = (0.6 + 0.4*math.sin(t*3)) if kk else 0.0
+        dd = 200 if kk else 180
+        kc = self.circle_portrait('kietred', dd, 1.04, t, glow)
+        out.alpha_composite(kc, (int(965 - kc.width/2), int(850 - kc.height/2)))
+        rib = self.ribbon('Ngài Ngô Tuấn Kiệt', 520)
+        rb = rib.resize((int(rib.width*0.55), int(rib.height*0.55)), Image.LANCZOS)
+        out.alpha_composite(rb, (int(W - 30 - rb.width), 960))
+        pl = text_layer('Phật Thầy', font('DancingScript.ttf', 34), color=BRN)
+        out.alpha_composite(pl, (int(105 - pl.width/2), 450))
+        if kk:
+            kb = i
+            while kb > 0 and T[kb-1][5] and T[kb-1][3] == 'pt': kb -= 1
+            self.draw_stamp(out, t - T[kb][0] - 0.9, 975, 690, 0.65)
 
     def render(self, t):
         if t < 20.6:
