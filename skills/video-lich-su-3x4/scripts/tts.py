@@ -26,7 +26,16 @@ def clean(t):
     return re.sub(r"\*\*|__", "", t or "").strip()
 
 
+def _trust_proxy_ca():
+    # Máy sau proxy TLS (vd môi trường cloud): edge-tts dùng certifi riêng, trỏ nó về CA của proxy.
+    ca = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else None)
+    if ca:
+        import certifi
+        certifi.where = lambda: ca
+
+
 async def edge(text, out, voice, rate):
+    _trust_proxy_ca()
     import edge_tts  # pip install edge-tts
     await edge_tts.Communicate(text, voice, rate=rate).save(str(out))
 
@@ -64,6 +73,7 @@ def main():
     ap.add_argument("storyboard")
     ap.add_argument("--engine", default="edge", choices=["edge", "vbee"])
     ap.add_argument("--voice", default=None)
+    ap.add_argument("--force", action="store_true", help="tạo lại cả file đã có")
     ap.add_argument("--rate", default="+8%", help="tốc độ, vd +8%% (hơi nhanh hợp mạng xã hội)")
     a = ap.parse_args()
     sb_path = Path(a.storyboard).resolve()
@@ -76,11 +86,23 @@ def main():
         if not text:
             continue
         out = vdir / f"scene-{i:02d}.mp3"
-        if a.engine == "edge":
-            asyncio.run(edge(text, out, voice, a.rate))
+        if out.exists() and out.stat().st_size > 2000 and not a.force:
+            print("có sẵn", out.name); continue
+        for attempt in range(5):  # dịch vụ hay ngắt kết nối tạm thời: thử lại có nghỉ
+            try:
+                if a.engine == "edge":
+                    asyncio.run(edge(text, out, voice, a.rate))
+                else:
+                    vbee(text, out, voice, a.rate)
+                if out.stat().st_size > 2000:
+                    break
+            except Exception as e:
+                print(f"  lỗi lần {attempt + 1}: {type(e).__name__}", file=sys.stderr)
+            time.sleep(3 * (attempt + 1))
         else:
-            vbee(text, out, voice, a.rate)
+            sys.exit(f"Không tạo được giọng cho cảnh {i}")
         print("ok", out.name, text[:50])
+        time.sleep(1)
     if not sb.get("voice_dir"):
         sb["voice_dir"] = vdir.name
         sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=1), "utf-8")

@@ -37,9 +37,12 @@ dự án `$P` chứa `storyboard.json`, `img/`, `voice/`.
    `$P/preview/sheet.jpg`. Kiểm tra: chữ không tràn, không đè phụ đề, ảnh không cắt mất
    mặt người, không còn sót dấu `**`. Sửa storyboard (đổi `size`, `photo_h`,
    `image_pos`, rút gọn chữ) cho đến khi sạch. Bước này mất vài giây, đừng bỏ qua.
-6. **Giọng đọc (tuỳ chọn):** `python3 $S/scripts/tts.py $P/storyboard.json`
-   (dùng edge-tts, hoặc `--engine vbee`). Nếu không cài được hay bị chặn mạng thì bỏ qua,
-   không cần dừng lại để hỏi.
+6. **Giọng đọc:** `python3 $S/scripts/tts.py $P/storyboard.json --voice vi-VN-NamMinhNeural --rate +5%`
+   Giọng nam trầm hợp với tư liệu, lịch sử, tâm linh. `vi-VN-HoaiMyNeural` (nữ) hợp đề tài
+   nhẹ hơn. Script tự thử lại khi dịch vụ ngắt kết nối và bỏ qua file đã có
+   (`--force` để tạo lại). Nếu thiếu `edge-tts` thì xin người dùng cho cài (`pip install edge-tts`).
+   `--engine vbee` dùng được khi tài khoản Vbee đã kết nối. Không có giọng thì video vẫn dựng
+   được với phụ đề, nhưng hãy nói rõ với người dùng.
 7. **Render:** `node $S/scripts/render.mjs $P/storyboard.json` cho ra `$P/video.mp4`
    và `$P/cover.jpg`. Video 100 giây mất khoảng 3–5 phút, nên chạy nền.
 8. **Viết bài đăng** `$P/post.txt` (mẫu ở dưới) và gửi người dùng: video, ảnh bìa,
