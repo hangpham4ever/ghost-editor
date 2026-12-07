@@ -115,7 +115,7 @@ const T = {
     <div class="kicker" ${A('fadeUp', 0.05)}>${rich(s.kicker || '')}</div>
     <div class="split">${[s.left, s.right].map((side, k) => `
       <div class="half ${k ? 'r' : 'l'}" ${A(k ? 'fromRight' : 'fromLeft', 0.25 + k * 0.35, 0.9)}>
-        ${side.image ? `<div class="tile" style="background-image:url('${abs(side.image)}');${side.image_size ? 'background-size:' + side.image_size + ';' : ''}${side.image_pos ? 'background-position:' + side.image_pos : ''}"></div>` : `<div class="glyph">${esc(side.glyph || '')}</div>`}
+        ${side.image ? `<div class="tile" style="background-image:url('${abs(side.image)}');${side.image_size ? 'background-size:' + side.image_size + ';' : ''}${side.image_pos ? 'background-position:' + side.image_pos : ''}">${side.glyph ? `<span class="badge">${esc(side.glyph)}</span>` : ''}</div>` : `<div class="glyph">${esc(side.glyph || '')}</div>`}
         <div class="big">${rich(side.big || '')}</div>
         <div class="small">${rich(side.small || '')}</div>
       </div>`).join('<div class="vs" ' + A('pop', 0.9) + '>' + esc(s.vs || '') + '</div>')}
@@ -192,7 +192,9 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:${theme.bg};colo
 .photo-cap{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 14px;font:500 24px/1.3 'Be Vietnam Pro';color:#fff;
   background:linear-gradient(transparent, #000c)}
 .has-photo .year{font-size:170px}
-.tile{height:380px;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 10px 40px #000a}
+.tile{position:relative;height:380px;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 10px 40px #000a}
+.badge{position:absolute;right:10px;bottom:6px;font:900 96px/1 'Noto Serif CJK SC','IPAGothic',serif;color:${theme.accent};text-shadow:0 0 18px #000,0 0 30px ${theme.accent}88}
+.half.r .badge{color:#e5533f}
 .content.top{justify-content:flex-start;padding-top:40px}
 .chapter{position:absolute;top:58px;left:84px;font:700 24px/1 'Be Vietnam Pro';letter-spacing:.28em;text-transform:uppercase;color:${theme.accent}}
 .chapter::before{content:'';display:inline-block;width:38px;height:3px;background:${theme.accent};vertical-align:middle;margin-right:16px}

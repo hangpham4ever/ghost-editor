@@ -28,6 +28,10 @@ dự án `$P` chứa `storyboard.json`, `img/`, `voice/`.
 4. **Gắn ảnh.** Ảnh người dùng gửi được ưu tiên trước. Chép ảnh vào `$P/img/` với tên
    có nghĩa. Nhìn từng ảnh để biết nó hợp cảnh nào, có chữ hay watermark in sẵn không,
    rồi chọn `image_mode` / `image_pos` phù hợp. Thiếu ảnh thì cảnh chữ thuần vẫn đẹp.
+   **Đừng tự đoán người hay vị thần trong ảnh là ai** để ghi tên. Một bức tranh vua và
+   hoàng hậu có thể là "Cha Trời · Mẹ Đất" chứ không phải hai nhân vật trong bài.
+   Ảnh nào sẽ được gắn tên người thì hỏi người dùng một câu ngắn, hoặc để cảnh đó dùng
+   chữ hay biểu tượng thay ảnh cho đến khi họ xác nhận.
    Chỉ dùng ảnh mạng khi là phạm vi công cộng (Wikimedia Commons) và phải ghi `source`.
 5. **Xem trước:** `node $S/scripts/render.mjs $P/storyboard.json --preview`, rồi **nhìn**
    `$P/preview/sheet.jpg`. Kiểm tra: chữ không tràn, không đè phụ đề, ảnh không cắt mất
@@ -76,9 +80,10 @@ niềm tin hay lời kể:
 - Không thêm sự kiện, con số hay trích dẫn mà tư liệu không có. Nếu cần bổ sung bối cảnh
   lịch sử, chỉ dùng thông tin bạn chắc chắn hoặc đã tra được, và ghi `source`.
 - Khi tư liệu gắn nhân vật chính trị đang đương chức hay chính quyền vào một diễn giải
-  (tâm linh, âm mưu, tiên tri), giữ đúng cách nói "theo cách giải của…". Không dùng ảnh
-  chân dung của họ. Ở phần ghi chú cho người dùng, nhắc rằng nội dung kiểu này có thể bị
-  Facebook giảm phân phối hoặc gặp rủi ro pháp lý ở một số nơi, rồi để họ quyết định.
+  (tâm linh, âm mưu, tiên tri), giữ đúng cách nói "theo cách giải của…". Đừng tự đi tìm
+  ảnh chân dung của họ. Nếu người dùng tự gửi ảnh và muốn dùng thì cứ dùng. Một lần, trong
+  phần ghi chú cho người dùng, nhắc rằng nội dung kiểu này có thể bị Facebook giảm phân phối
+  hoặc gặp rủi ro pháp lý ở một số nơi, rồi để họ quyết định.
 - Ảnh có người thật chỉ lấy từ người dùng hoặc nguồn công khai hợp lệ.
 
 ## Bài đăng Facebook (`post.txt`)

@@ -103,18 +103,12 @@
    "left": {
     "glyph": "王",
     "big": "Sư phụ",
-    "small": "Thiên Tử · điều phối việc đời, quyết định tối cao",
-    "image": "img/vua-hoang-hau.jpg",
-    "image_size": "200% auto",
-    "image_pos": "0% 25%"
+    "small": "Thiên Tử · điều phối việc đời, quyết định tối cao"
    },
    "right": {
     "glyph": "證",
     "big": "Mai Thảo",
-    "small": "Người chạy cơ · “nhân chứng sống thứ hai”",
-    "image": "img/vua-hoang-hau.jpg",
-    "image_size": "200% auto",
-    "image_pos": "100% 25%"
+    "small": "Người chạy cơ · “nhân chứng sống thứ hai”"
    },
    "say": "Sư phụ giữ vai Thiên Tử, quyết định việc đời. Mai Thảo trực tiếp chạy cơ, được xem là nhân chứng sống thứ hai theo Kinh Khải Huyền."
   },
@@ -139,12 +133,18 @@
    "left": {
     "glyph": "龍",
     "big": "Long",
-    "small": "ứng với **Phan Văn Giang**"
+    "small": "ứng với **Phan Văn Giang**",
+    "image": "img/long-ho-pvg-tl.jpg",
+    "image_size": "200% auto",
+    "image_pos": "0% 20%"
    },
    "right": {
     "glyph": "虎",
     "big": "Hổ",
-    "small": "ứng với **Tô Lâm**"
+    "small": "ứng với **Tô Lâm**",
+    "image": "img/long-ho-pvg-tl.jpg",
+    "image_size": "200% auto",
+    "image_pos": "100% 20%"
    },
    "note": "Theo cách giải của đường cơ: biểu tượng cho cơ trời và thời cuộc thế gian.",
    "say": "Vì sao gọi là Long Hổ? Theo cách giải của đường cơ, Long ứng với Phan Văn Giang, Hổ ứng với Tô Lâm, biểu tượng cho cơ trời và thời cuộc.",
@@ -161,10 +161,11 @@
     "Chỉ truyền **lời hay ý đẹp**, giáo lý chánh đạo"
    ],
    "say": "Điểm khác biệt, theo giáo lý: bàn cơ có tên chữ nên tà ma không can thiệp, có Hộ pháp túc trực, và chỉ truyền lời hay ý đẹp.",
-   "image": "img/co-om.jpg",
+   "image": "img/cha-troi-me-dat.jpg",
    "image_mode": "card",
-   "photo_h": 340,
-   "image_pos": "50% 35%"
+   "photo_h": 360,
+   "image_pos": "50% 30%",
+   "photo_caption": "Cha Trời · Mẹ Đất"
   },
   {
    "type": "list",
