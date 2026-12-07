@@ -72,6 +72,29 @@ function captionChunks(say, maxWords = 7) {
   return chunks;
 }
 
+
+// ---------------------------------------------------------------- icons (SVG vẽ tay + emoji)
+const GOLD = id => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e2b04a"/><stop offset="1" stop-color="#8a5a12"/></linearGradient></defs>`;
+const ICONS = {
+  // vương miện vua: 5 đỉnh nhọn, đai dày, ngọc đỏ - xanh
+  'crown-king': `<svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">${GOLD('gk')}
+    <path d="M22 132 L12 42 L62 88 L110 18 L158 88 L208 42 L198 132 Z" fill="url(#gk)" stroke="#5a3a08" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="16" y="122" width="188" height="34" rx="6" fill="url(#gk)" stroke="#5a3a08" stroke-width="5"/>
+    <circle cx="12" cy="40" r="11" fill="#c0262d" stroke="#5a3a08" stroke-width="4"/><circle cx="110" cy="16" r="13" fill="#c0262d" stroke="#5a3a08" stroke-width="4"/><circle cx="208" cy="40" r="11" fill="#c0262d" stroke="#5a3a08" stroke-width="4"/>
+    <circle cx="62" cy="139" r="8" fill="#1f7a4d"/><circle cx="110" cy="139" r="10" fill="#c0262d"/><circle cx="158" cy="139" r="8" fill="#1f7a4d"/>
+    <path d="M110 60 L122 92 L110 108 L98 92 Z" fill="#c0262d" stroke="#5a3a08" stroke-width="3"/></svg>`,
+  // vương miện hoàng hậu: vòm cong mềm, chuỗi ngọc trai, giọt ngọc giữa
+  'crown-queen': `<svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">${GOLD('gq')}
+    <path d="M20 134 Q18 96 48 86 Q70 46 110 30 Q150 46 172 86 Q202 96 200 134 Z" fill="url(#gq)" stroke="#5a3a08" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M48 86 Q80 104 110 72 Q140 104 172 86" fill="none" stroke="#5a3a08" stroke-width="4"/>
+    <rect x="16" y="124" width="188" height="28" rx="14" fill="url(#gq)" stroke="#5a3a08" stroke-width="5"/>
+    ${[[48,86],[66,64],[88,44],[110,30],[132,44],[154,64],[172,86]].map(([x,y])=>`<circle cx="${x}" cy="${y-6}" r="7" fill="#fffaf0" stroke="#b89a5a" stroke-width="2"/>`).join('')}
+    <path d="M110 76 Q124 96 110 116 Q96 96 110 76 Z" fill="#2a6fb0" stroke="#5a3a08" stroke-width="3"/>
+    ${[40,64,88,132,156,180].map(x=>`<circle cx="${x}" cy="138" r="5" fill="#fffaf0"/>`).join('')}<circle cx="110" cy="138" r="8" fill="#c0262d"/></svg>`,
+  dragon: '🐉', tiger: '🐅',
+};
+const icon = (name, cls) => !name ? '' : ICONS[name]?.startsWith('<svg') ? `<div class="${cls} svg">${ICONS[name]}</div>`
+  : `<div class="${cls} emoji">${esc(ICONS[name] || name)}</div>`;
 // ---------------------------------------------------------------- scene templates
 // Mỗi phần tử animate với delay = start cảnh + offset (giây) — biến CSS --d.
 const A = (name, off, dur = 0.7, extra = '') => `style="animation:${name} ${dur}s cubic-bezier(.2,.8,.2,1) calc(var(--s) + ${off}s) both;${extra}"`;
@@ -115,7 +138,7 @@ const T = {
     <div class="kicker" ${A('fadeUp', 0.05)}>${rich(s.kicker || '')}</div>
     <div class="split">${[s.left, s.right].map((side, k) => `
       <div class="half ${k ? 'r' : 'l'}" ${A(k ? 'fromRight' : 'fromLeft', 0.25 + k * 0.35, 0.9)}>
-        ${side.image ? `<div class="tile" style="background-image:url('${abs(side.image)}');${side.image_size ? 'background-size:' + side.image_size + ';' : ''}${side.image_pos ? 'background-position:' + side.image_pos : ''}">${side.glyph ? `<span class="badge">${esc(side.glyph)}</span>` : ''}</div>` : `<div class="glyph">${esc(side.glyph || '')}</div>`}
+        ${side.image ? `<div class="tile" style="background-image:url('${abs(side.image)}');${side.image_size ? 'background-size:' + side.image_size + ';' : ''}${side.image_pos ? 'background-position:' + side.image_pos : ''}">${icon(side.icon, 'badge')}</div>` : icon(side.icon, 'glyph')}
         <div class="big">${rich(side.big || '')}</div>
         <div class="small">${rich(side.small || '')}</div>
       </div>`).join('<div class="vs" ' + A('pop', 0.9) + '>' + esc(s.vs || '') + '</div>')}
@@ -193,8 +216,9 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:${theme.bg};colo
   background:linear-gradient(transparent, #000c)}
 .has-photo .year{font-size:170px}
 .tile{position:relative;height:380px;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 10px 40px #000a}
-.badge{position:absolute;right:10px;bottom:6px;font:900 96px/1 'Noto Serif CJK SC','IPAGothic',serif;color:${theme.accent};text-shadow:0 0 18px #000,0 0 30px ${theme.accent}88}
-.half.r .badge{color:#e5533f}
+.badge{position:absolute;right:-6px;bottom:-14px;filter:drop-shadow(0 4px 10px #000) drop-shadow(0 0 16px ${theme.accent}99)}
+.badge.emoji{font:140px/1 'Noto Color Emoji'}
+.badge.svg svg{height:110px}
 .content.top{justify-content:flex-start;padding-top:40px}
 .chapter{position:absolute;top:58px;left:84px;font:700 24px/1 'Be Vietnam Pro';letter-spacing:.28em;text-transform:uppercase;color:${theme.accent}}
 .chapter::before{content:'';display:inline-block;width:38px;height:3px;background:${theme.accent};vertical-align:middle;margin-right:16px}
@@ -221,8 +245,9 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:${theme.bg};colo
 .half{flex:1;text-align:center;padding:40px 18px;border:2px solid ${theme.accent}66;border-radius:10px;
   background:linear-gradient(180deg, #ffffff10, transparent)}
 .half.r{border-color:${theme.accent2}aa}
-.glyph{font:900 200px/1 'Noto Serif CJK SC','IPAGothic',serif;color:${theme.accent};text-shadow:0 0 40px ${theme.accent}66}
-.half.r .glyph{color:#e5533f;text-shadow:0 0 40px ${theme.accent2}88}
+.glyph{height:200px;display:flex;align-items:center;justify-content:center}
+.glyph.svg svg{height:180px;filter:drop-shadow(0 0 24px ${theme.accent}88) drop-shadow(0 8px 10px #000a)}
+.glyph.emoji{font:160px/1 'Noto Color Emoji';filter:drop-shadow(0 0 24px ${theme.accent}66)}
 .big{font:900 64px/1.1 'Playfair Display',serif;margin-top:18px}
 .small{font:500 32px/1.35 'Be Vietnam Pro';margin-top:12px;color:${theme.ink}cc}
 .vs{align-self:center;font:900 44px 'Playfair Display';color:${theme.ink}88}

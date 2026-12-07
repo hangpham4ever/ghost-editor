@@ -44,7 +44,7 @@ Một file JSON mô tả cả video. `render.mjs` đọc nó và dựng MP4 1080
 - **quote** — `text`, `by`. Trích dẫn nghiêng cỡ lớn.
 - **list** — `heading`, `items[]`, `step` (giây giữa các mục). 3 mục là đẹp nhất, tối đa 4.
 - **timeline** — `heading`, `points[{year,text}]`. 4–6 mốc.
-- **split** — `left`/`right` mỗi bên `{glyph | image, image_size, image_pos, big, small}`, `vs`, `note`. So sánh/đối xứng hai vế.
+- **split** — `left`/`right` mỗi bên `{icon, image, image_size, image_pos, big, small}`, `vs`, `note`. So sánh/đối xứng hai vế. `icon`: `crown-king` (vương miện vua), `crown-queen` (vương miện hoàng hậu), `dragon`, `tiger`, hoặc một emoji bất kỳ. Có `image` thì icon thành huy hiệu ở góc ảnh. Không dùng chữ Hán trừ khi người dùng yêu cầu.
 - **outro** — `title`, `cta`, `sub`. Kết + kêu gọi bình luận/theo dõi.
 
 ## Mẹo bố cục

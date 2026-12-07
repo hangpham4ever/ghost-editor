@@ -101,14 +101,14 @@
    "kicker": "Hai vai trò",
    "vs": "&",
    "left": {
-    "glyph": "王",
     "big": "Sư phụ",
-    "small": "Thiên Tử · điều phối việc đời, quyết định tối cao"
+    "small": "Thiên Tử · điều phối việc đời, quyết định tối cao",
+    "icon": "crown-king"
    },
    "right": {
-    "glyph": "證",
     "big": "Mai Thảo",
-    "small": "Người chạy cơ · “nhân chứng sống thứ hai”"
+    "small": "Người chạy cơ · “nhân chứng sống thứ hai”",
+    "icon": "crown-queen"
    },
    "say": "Sư phụ giữ vai Thiên Tử, quyết định việc đời. Mai Thảo trực tiếp chạy cơ, được xem là nhân chứng sống thứ hai theo Kinh Khải Huyền."
   },
@@ -131,20 +131,20 @@
    "kicker": "Vì sao gọi là Long Hổ?",
    "vs": "·",
    "left": {
-    "glyph": "龍",
     "big": "Long",
     "small": "ứng với **Phan Văn Giang**",
     "image": "img/long-ho-pvg-tl.jpg",
     "image_size": "200% auto",
-    "image_pos": "0% 20%"
+    "image_pos": "0% 20%",
+    "icon": "dragon"
    },
    "right": {
-    "glyph": "虎",
     "big": "Hổ",
     "small": "ứng với **Tô Lâm**",
     "image": "img/long-ho-pvg-tl.jpg",
     "image_size": "200% auto",
-    "image_pos": "100% 20%"
+    "image_pos": "100% 20%",
+    "icon": "tiger"
    },
    "note": "Theo cách giải của đường cơ: biểu tượng cho cơ trời và thời cuộc thế gian.",
    "say": "Vì sao gọi là Long Hổ? Theo cách giải của đường cơ, Long ứng với Phan Văn Giang, Hổ ứng với Tô Lâm, biểu tượng cho cơ trời và thời cuộc.",
