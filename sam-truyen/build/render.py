@@ -6,7 +6,7 @@ from timeline import T, S
 
 ROOT = '/tmp/claude-0/s/104960958538/scratchpad'
 FONTS = ROOT + '/fonts'
-U = '/root/.claude/uploads/37022fe4-5bc7-5c65-81bd-99e8c7fec479'
+U = '/tmp/claude-0/s/104960958538/scratchpad/assets/orig'
 W, H, FPS = 1080, 1440, 25
 INK = (29, 18, 10); RED = (179, 38, 30); BRN = (122, 42, 22)
 

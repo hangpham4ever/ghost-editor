@@ -105,7 +105,7 @@ def load_imgs():
         P[k] = sepia(im, 0.12)
     return P
 
-KIETS = ['kietred', 'kiet', 'kietposter', 'kietthink']
+KIETS = ['kietred']
 FOCUS = dict(R1.FOCUS, kietposter=(0.5, 0.1), kietthink=(0.5, 0.15))
 PROPHETS = ['hps', 'trangtrinh', 'phatthay', 'suvai', 'ngochoang']
 
@@ -257,6 +257,47 @@ class V:
             y += hs[j]
 
     # ---------- intro ----------
+    def dark_lines(self, i):
+        key = ('dkl', i)
+        if key in self.cache: return self.cache[key]
+        st, en, kind, sec, lines, k = T[i]
+        show = ['Tổng hợp những đoạn Sấm Cơ', 'nói về MINH VƯƠNG'] if kind == 't' else lines
+        f = font('DancingScript.ttf', 62); Ls = []
+        for ln in show:
+            lay = text_layer(ln, f, color=(255, 240, 205))
+            a = np.array(lay); km = (a[..., 0] > 150) & (a[..., 1] < 80); a[km, 0:3] = (255, 200, 70)
+            lay = Image.fromarray(a)
+            sh = Image.new('RGBA', lay.size); sh.putalpha(lay.split()[3].filter(ImageFilter.GaussianBlur(5)))
+            b = Image.new('RGBA', lay.size); b.alpha_composite(sh, (3, 4)); b.alpha_composite(lay); Ls.append(b)
+        self.cache[key] = Ls; return Ls
+
+    def scroll(self, out, t, idxs, fn, y0, y1, lead=1.0):
+        zh = y1 - y0; M = 400
+        zone = Image.new('RGBA', (W, zh + 2*M))
+        drew = False
+        for j in idxs:
+            if j < 0 or j >= len(T): continue
+            st, en = T[j][0], T[j][1]
+            if not (st - lead <= t <= en + lead): continue
+            L = fn(j); hs = [l.height - 40 for l in L]; tot = sum(hs)
+            p = (t - (st - lead)) / ((en - st) + 2*lead)
+            ytop = zh - p*(zh + tot)  # enters from bottom, leaves at top
+            y = ytop
+            for l, h in zip(L, hs):
+                yy = int(y - 30 + M)
+                if 0 <= yy and yy + l.height <= zh + 2*M:
+                    zone.alpha_composite(l, (int((W - l.width)/2), yy))
+                y += h
+            drew = True
+        if not drew: return
+        zone = zone.crop((0, M, W, M + zh))
+        fe = 90
+        ramp = np.ones(zh, np.float32)
+        ramp[:fe] = np.linspace(0, 1, fe); ramp[-fe:] = np.linspace(1, 0, fe)
+        a = np.array(zone.split()[3], np.float32) * ramp[:, None]
+        zone.putalpha(Image.fromarray(a.astype(np.uint8)))
+        out.alpha_composite(zone, (0, y0))
+
     def intro(self, t):
         st0 = 0.0
         out = self.intro_bg(t)
@@ -300,7 +341,7 @@ class V:
         # verse/subtitle zone
         i = self.seg_at(t)
         if t < 10.4 or t >= 10.4:
-            self.draw_verse_dark(out, t, i)
+            self.scroll(out, t, [0, 1], self.dark_lines, 985, 1395)
         # flash out to parchment
         return out
 
@@ -536,7 +577,7 @@ class V:
             self.draw_stamp(out, t - T[kb][0] - 0.9, cx + dd*0.36, cy + dd*0.30)
         self.particles(out, t, (150, 100, 40))
         # verse
-        self.draw_verse(out, t, i)
+        self.scroll(out, t, [j for j in (i-1, i, i+1) if j >= 2], self.text_lines, 1030, 1392)
         # section transition flash
         if t - ss < 0.35 and i > 0:
             a = int(200*(1 - (t-ss)/0.35))
