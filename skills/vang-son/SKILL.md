@@ -1,9 +1,11 @@
 ---
-name: video-lich-su-3x4
-description: "Làm video giải thích tư liệu lịch sử khổ 3:4 (1080x1440) cho Facebook: ấn tượng, cuốn hút, có tính thời sự. Từ tài liệu, bài viết, dàn ý hay ảnh tư liệu người dùng đưa → kịch bản tiếng Việt có hook 3 giây → storyboard → MP4 có chữ động, mốc năm, dòng thời gian, ảnh tư liệu zoom chậm, phụ đề cháy chữ, nhạc nền, giọng đọc (nếu có) → kèm ảnh bìa và bài đăng Facebook. Dùng skill này mỗi khi người dùng muốn làm video/clip/reel giải thích, kể chuyện, tóm lược lịch sử, tư liệu, tiểu sử, sự kiện, phong trào, tôn giáo/tâm linh, nhân vật, ngày kỷ niệm… để đăng Facebook hoặc mạng xã hội, kể cả khi họ chỉ dán một bài viết dài, gửi ảnh và nói 'làm video', 'dựng clip', 'video 3:4', 'video tư liệu', 'video kể chuyện'. Không dùng để cắt dựng video quay người nói (talking-head) — việc đó là của ghost-editor."
+name: vang-son
+description: "Phong cách VÀNG SON: làm video giải thích tư liệu lịch sử khổ 3:4 (1080x1440) cho Facebook: ấn tượng, cuốn hút, có tính thời sự. Từ tài liệu, bài viết, dàn ý hay ảnh tư liệu người dùng đưa → kịch bản tiếng Việt có hook 3 giây → storyboard → MP4 có chữ động, mốc năm, dòng thời gian, ảnh tư liệu zoom chậm, phụ đề cháy chữ, nhạc nền, giọng đọc (nếu có) → kèm ảnh bìa và bài đăng Facebook. Dùng skill này mỗi khi người dùng muốn làm video/clip/reel giải thích, kể chuyện, tóm lược lịch sử, tư liệu, tiểu sử, sự kiện, phong trào, tôn giáo/tâm linh, nhân vật, ngày kỷ niệm… để đăng Facebook hoặc mạng xã hội, kể cả khi họ chỉ dán một bài viết dài, gửi ảnh và nói 'làm video', 'dựng clip', 'video 3:4', 'video tư liệu', 'video kể chuyện', và mỗi khi người dùng gọi 'Vàng Son', 'phong cách Vàng Son', 'làm như video Long Hổ'. Không dùng để cắt dựng video quay người nói (talking-head) — việc đó là của ghost-editor."
 ---
 
-# Video tư liệu lịch sử 3:4 cho Facebook
+# Vàng Son — video tư liệu 3:4 cho Facebook
+
+Tên gọi: **Vàng Son** (gọi `/vang-son`, hoặc nói "làm video phong cách Vàng Son"). Đặc trưng: chữ vàng ánh kim và đỏ son trên nền đen, hạt phim, ảnh tư liệu đóng khung zoom chậm, mốc năm cỡ lớn, giọng nam trầm, phụ đề lớn.
 
 Bạn biến một tư liệu (bài viết, dàn ý, ghi chú, ảnh) thành một video giải thích
 **dọc 3:4, 1080×1440, 60–110 giây** để đăng Facebook. Người xem lướt nhanh và
