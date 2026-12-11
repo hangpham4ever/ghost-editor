@@ -1,0 +1,206 @@
+{
+ "title": "Đường cơ Long Hổ — 46 năm, 4 đời truyền thừa",
+ "width": 1080,
+ "height": 1440,
+ "fps": 30,
+ "voice_dir": "voice",
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Tư liệu tâm linh · 1978 → 2024",
+   "title": "Đường cơ **Long Hổ**: 46 năm, 4 đời truyền thừa",
+   "sub": "Khai mở trong trại tù. Vượt đại dương. Và người kế thừa năm 2024.",
+   "say": "Một bàn cơ khai mở trong trại tù năm 1978. Bốn mươi sáu năm sau, nó được truyền cho đời thứ tư. Đây là câu chuyện đường cơ **Long Hổ**.",
+   "image": "img/su-phu-ban-co.jpg",
+   "image_mode": "card",
+   "photo_h": 520,
+   "image_pos": "60% 50%",
+   "size": 96
+  },
+  {
+   "type": "year",
+   "chapter": "Phần I · Lịch sử",
+   "kicker": "Khởi đầu",
+   "year": "1978",
+   "label": "Tên chữ **Long Hổ** được ấn định",
+   "text": "Đường cơ khai mở trong trại tù, cùng **Bài Kính Thiên** và các vị tiền bối.",
+   "say": "Theo tư liệu của đường cơ, tên chữ Long Hổ được Thiên đình ấn định vào khoảng năm 1978 đến 1979, khi cơ khai mở ngay trong trại tù.",
+   "image": "img/ban-co-closeup.jpg",
+   "image_mode": "card",
+   "photo_h": 500,
+   "size": 170
+  },
+  {
+   "type": "year",
+   "chapter": "Phần I · Lịch sử",
+   "kicker": "Đời thứ hai",
+   "year": "1982",
+   "label": "Bác **Đoàn Ngọc Khuê** tiếp quản",
+   "text": "Nguyên Phó Viện trưởng khám Chí Hòa. Sang Mỹ năm 1990 — khai lại cơ ở hải ngoại năm 1994.",
+   "say": "Từ năm 1982, bác Đoàn Ngọc Khuê tiếp quản. Sang Mỹ năm 1990, gián đoạn bốn năm, rồi khai lại cơ tại hải ngoại năm 1994.",
+   "image": "img/thien-nhan-dien.jpg",
+   "image_pos": "50% 30%"
+  },
+  {
+   "type": "year",
+   "chapter": "Phần I · Lịch sử",
+   "kicker": "Đời thứ ba",
+   "year": "2019",
+   "label": "Bác **Đoàn Mại** tiếp nối",
+   "text": "Bác Khuê qua đời tại núi. Theo lời cơ, Thiên đình và Hội đồng chư Phật họp bàn chọn người kế nhiệm.",
+   "say": "Năm 2019, bác Khuê qua đời. Theo lời cơ, Thiên đình cùng Hội đồng chư Phật chọn bác Đoàn Mại gánh vác đến năm 2024.",
+   "image": "img/cau-vong.jpg"
+  },
+  {
+   "type": "year",
+   "chapter": "Phần I · Lịch sử",
+   "kicker": "Đời thứ tư · tháng 3",
+   "year": "2024",
+   "label": "Truyền thừa cho **Mai Thảo**",
+   "text": "Theo người trong cuộc: Thánh Mẫu Liễu Hạnh chứng nhận, qua chính ngón tay của bác Đoàn Mại.",
+   "say": "Tháng Ba năm 2024, theo người trong cuộc kể lại, Thánh Mẫu Liễu Hạnh chứng nhận và truyền đường cơ cho Mai Thảo, qua ngón tay của bác Đoàn Mại.",
+   "image": "img/thanh-mau-lieu-hanh.jpg",
+   "image_mode": "card",
+   "photo_h": 520,
+   "size": 170,
+   "image_pos": "50% 18%",
+   "photo_caption": "Đức Thánh Mẫu Liễu Hạnh"
+  },
+  {
+   "type": "timeline",
+   "chapter": "Tóm lược",
+   "heading": "4 đời trong 46 năm",
+   "points": [
+    {
+     "year": "1978",
+     "text": "Khai mở trong trại tù"
+    },
+    {
+     "year": "1982",
+     "text": "Bác Đoàn Ngọc Khuê tiếp quản"
+    },
+    {
+     "year": "1994",
+     "text": "Khai lại tại hải ngoại"
+    },
+    {
+     "year": "2019",
+     "text": "Bác Đoàn Mại tiếp nối"
+    },
+    {
+     "year": "2024",
+     "text": "Truyền thừa cho **Mai Thảo**"
+    }
+   ],
+   "say": "Bốn đời người, ba châu lục, gần nửa thế kỷ. Một mạch truyền thừa chưa từng đứt.",
+   "image": "img/nang-cay.jpg"
+  },
+  {
+   "type": "split",
+   "chapter": "Phân công",
+   "kicker": "Hai vai trò",
+   "vs": "&",
+   "left": {
+    "big": "Sư phụ",
+    "small": "Thiên Tử · điều phối việc đời, quyết định tối cao",
+    "icon": "crown-king"
+   },
+   "right": {
+    "big": "Mai Thảo",
+    "small": "Người chạy cơ · “nhân chứng sống thứ hai”",
+    "icon": "crown-queen"
+   },
+   "say": "Sư phụ giữ vai Thiên Tử, quyết định việc đời. Mai Thảo trực tiếp chạy cơ, được xem là nhân chứng sống thứ hai theo Kinh Khải Huyền."
+  },
+  {
+   "type": "hook",
+   "chapter": "Phân công",
+   "kicker": "Thánh hiệu của Sư phụ",
+   "title": "**Thái Tử Thiên Hoàng**",
+   "size": 92,
+   "sub": "Ấn tín trên lụa vàng — theo Thiên Tâm Đạo, xác nhận vai trò Thiên Tử.",
+   "image": "img/an-thai-tu.jpg",
+   "image_mode": "card",
+   "photo_h": 520,
+   "image_pos": "55% 45%",
+   "say": "Ấn tín Thái Tử Thiên Hoàng trên lụa vàng, theo Thiên Tâm Đạo, là thánh hiệu xác nhận vai trò Thiên Tử của Sư phụ."
+  },
+  {
+   "type": "split",
+   "chapter": "Phần II · Ý nghĩa",
+   "kicker": "Vì sao gọi là Long Hổ?",
+   "vs": "·",
+   "left": {
+    "big": "Long",
+    "small": "ứng với **Phan Văn Giang**",
+    "image": "img/long-ho-pvg-tl.jpg",
+    "image_size": "200% auto",
+    "image_pos": "0% 20%",
+    "icon": "dragon"
+   },
+   "right": {
+    "big": "Hổ",
+    "small": "ứng với **Tô Lâm**",
+    "image": "img/long-ho-pvg-tl.jpg",
+    "image_size": "200% auto",
+    "image_pos": "100% 20%",
+    "icon": "tiger"
+   },
+   "note": "Theo cách giải của đường cơ: biểu tượng cho cơ trời và thời cuộc thế gian.",
+   "say": "Vì sao gọi là Long Hổ? Theo cách giải của đường cơ, Long ứng với Phan Văn Giang, Hổ ứng với Tô Lâm, biểu tượng cho cơ trời và thời cuộc.",
+   "image": "img/may-rong.jpg"
+  },
+  {
+   "type": "list",
+   "chapter": "Phần II · Ý nghĩa",
+   "kicker": "Theo giáo lý đường cơ",
+   "heading": "Khác gì cơ thông thường?",
+   "items": [
+    "Có **tên chữ** do Cha đặt — tà ma không thể can thiệp",
+    "Hộ pháp **Xích Long, Bạch Long, Tứ Đại Thiên Vương** túc trực",
+    "Chỉ truyền **lời hay ý đẹp**, giáo lý chánh đạo"
+   ],
+   "say": "Điểm khác biệt, theo giáo lý: bàn cơ có tên chữ nên tà ma không can thiệp, có Hộ pháp túc trực, và chỉ truyền lời hay ý đẹp.",
+   "image": "img/cha-troi-me-dat.jpg",
+   "image_mode": "card",
+   "photo_h": 360,
+   "image_pos": "50% 30%",
+   "photo_caption": "Cha Trời · Mẹ Đất"
+  },
+  {
+   "type": "list",
+   "chapter": "Phần III · Tầm quan trọng",
+   "kicker": "Vì sao người tin theo coi trọng?",
+   "heading": "Ba vai trò lớn",
+   "items": [
+    "**Tiên báo thời cuộc**: Biển Đông, chính sách quốc tế, sự trở lại của Donald Trump",
+    "**Ứng nghiệm Khải Huyền**: lời hứa về hai nhân chứng sống",
+    "**Hướng dẫn tu tập**: giáo lý Thiên Tâm, phân rõ Chánh – Tà"
+   ],
+   "say": "Với người tin theo, đường cơ tiên báo thời cuộc, từ Biển Đông đến sự trở lại của Donald Trump, ứng nghiệm Khải Huyền, và dẫn dắt việc tu tập.",
+   "image": "img/thanh-phero-bang.jpg",
+   "image_mode": "card",
+   "photo_h": 360,
+   "image_pos": "50% 42%"
+  },
+  {
+   "type": "quote",
+   "text": "Từ bi xóa bỏ hận thù.",
+   "by": "Thông điệp của đường cơ Long Hổ",
+   "size": 110,
+   "say": "Và thông điệp được nhắc lại nhiều nhất: từ bi xóa bỏ hận thù.",
+   "image": "img/hoa-moc-lan.jpg",
+   "image_pos": "40% 50%"
+  },
+  {
+   "type": "outro",
+   "kicker": "Đại đoàn kết · Thời Vàng Son",
+   "title": "Từ trại tù 1978 đến thời đại **Thượng Ngươn Vạn Kim**",
+   "cta": "Bạn nghĩ sao? Bình luận bên dưới",
+   "sub": "Theo dõi trang để xem phần tiếp: những lời tiên báo.",
+   "say": "Từ một bàn cơ trong trại tù, đến khát vọng về một thời đại thái bình, thịnh vượng. Bạn nghĩ sao? Hãy để lại bình luận.",
+   "image": "img/duoi-cay.jpg",
+   "image_pos": "50% 40%"
+  }
+ ]
+}
