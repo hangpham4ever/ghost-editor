@@ -1,0 +1,42 @@
+{
+ "photo": "anh-nhan-vat.jpg",
+ "photo_focus_x": 0.6,
+ "portrait_box": [1100, 60, 2000, 960],
+
+ "title_lines": ["VÌ SAO", "TÊN CÂU HỎI?"],
+ "title_read": "Vì sao tên câu hỏi?",
+ "subtitle": "Dòng phụ ngắn  »  không đọc",
+ "nametag": ["TÊN NHÂN VẬT CHÍNH", "Một dòng giới thiệu ngắn"],
+ "intro_read": "Một hai câu giới thiệu bối cảnh và nhân vật.",
+
+ "speakers": {
+  "narrator": {"name": "Lời dẫn", "gender": "female"},
+  "nguoihoi": {"name": "Người Hỏi", "gender": "male"},
+  "nguoitraloi": {"name": "Người Trả Lời", "gender": "female"}
+ },
+
+ "segments": [
+  {"id": "n1", "speaker": "narrator", "text": "Người Hỏi. Trong một đoạn bình luận trên Facebook, có người đã hỏi như thế này:", "card": "c1"},
+  {"id": "c1", "speaker": "nguoihoi", "text": "Nội dung câu hỏi, đọc nguyên văn (có thể sửa chính tả cho dễ nghe).", "card": "c1"},
+  {"id": "n2", "speaker": "narrator", "text": "Người Trả Lời trả lời:", "card": "c2"},
+  {"id": "c2", "speaker": "nguoitraloi", "text": "Nội dung câu trả lời.", "card": "c2"},
+  {"id": "e1", "speaker": "nguoitraloi", "text": "Đoạn 1 của bài dài, nằm trong ảnh chụp.", "card": "e1"},
+  {"id": "e2", "speaker": "nguoitraloi", "text": "Đoạn 2 của bài dài, không có trong ảnh chụp: tự dựng thẻ.", "card": "e2"}
+ ],
+
+ "cards": {
+  "c1": {"type": "crop", "image": "chup-man-hinh-1.jpg", "box": [180, 15, 1290, 735], "label": "BÌNH LUẬN CỦA NGƯỜI HỎI"},
+  "c2": {"type": "crop", "image": "chup-man-hinh-1.jpg", "box": [260, 770, 1290, 1125], "label": "NGƯỜI TRẢ LỜI"},
+  "e1": {"type": "scroll", "image": "chup-man-hinh-2.jpg", "box": [260, 0, 1290, 1975], "highlight": [180, 550], "label": "GIẢI THÍCH"},
+  "e2": {"type": "typeset", "avatar": {"image": "chup-man-hinh-2.jpg", "box": [276, 12, 350, 86]},
+         "name": "Người Trả Lời", "header": "Tiêu đề bài · Nơi, ngày", "label": "GIẢI THÍCH"}
+ },
+
+ "outro_lines": [
+  {"text": "Câu chốt", "style": "big"},
+  {"text": "dòng giải nghĩa thứ nhất."},
+  {"text": "Một lời nhắn nhỏ ở cuối.", "style": "small"}
+ ],
+ "outro_read": "Câu chốt dòng giải nghĩa thứ nhất. Một lời nhắn nhỏ ở cuối.",
+ "signature": "— Tên tác giả · Nơi, ngày"
+}
