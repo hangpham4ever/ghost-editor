@@ -34,3 +34,7 @@ library/toolchain/
 
 # Style library loops and posters (scripts/style_page.py previews; rebuilt from styles/registry.json, synced with the library)
 library/style-previews/
+
+# raw source video and temp audio (source >100MB, re-download from Drive)
+output/*/src.mov
+output/*/*.wav
